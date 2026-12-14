@@ -3,21 +3,23 @@
     "version": "1.0.0",
     "private": true,
     "scripts": {
-      "dev": "next dev",
-      "build": "next build"
+        "dev": "next dev",
+        "build": "next build"
     },
     "dependencies": {
-      "next": "latest",
-      "react": "latest",
-      "react-dom": "latest"
+        "next": "latest",
+        "react": "latest",
+        "react-dom": "latest",
+        "three": "^0.170.0"
     },
     "devDependencies": {
-      "@tailwindcss/postcss": "latest",
-      "tailwindcss": "latest",
-      "postcss": "latest",
-      "typescript": "latest",
-      "@types/node": "latest",
-      "@types/react": "latest",
-      "@types/react-dom": "latest"
+        "@tailwindcss/postcss": "latest",
+        "@types/node": "latest",
+        "@types/react": "latest",
+        "@types/react-dom": "latest",
+        "@types/three": "^0.170.0",
+        "postcss": "latest",
+        "tailwindcss": "latest",
+        "typescript": "latest"
     }
-  }
+}
