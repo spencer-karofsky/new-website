@@ -89,12 +89,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "winder",
-    title: "A watch winder for my grandfather",
+    title: "Watch winder",
     label: "watch winder",
-    summary: "A watch winder for my grandfather, styled after his Aston Martin.",
+    summary: "A watch winder I designed and built for my grandfather.",
     body: [
-      "He's old school, so it had to work without him ever thinking about it. An ESP32 runs the winder on a timer and stops it on its own, and the only controls are two toggle switches: one for direction, one for the lights.",
-      "Inside, a small N20 motor turns the watch through a 3D-printed 5:1 gear. Outside, it's racing green leather with a tan interior and a glass door that drops down on friction hinges, like the car he loves. I'm building two, one for him and one for me.",
+      "A 3D-printed body wrapped in leather, with a glass door and an ESP32 that runs the winder on a timer.",
     ],
     tags: ["ESP32", "3D printing", "Leatherwork", "Product design"],
     sketches: ["gear"],
