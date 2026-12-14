@@ -192,7 +192,7 @@ export default function RoomExperience() {
       <p className={`room-hint ${ready && !pick && tour === null && !welcome ? "is-on" : ""}`}>
         {LIDAR_MODE
           ? "Everything that glows is something I built. Drag the line to see the room in color."
-          : "Everything with a glow over it is something I built. Take the tour, or start with the nightlight."}
+          : "Drag to look around. Scroll or use WASD to walk. Everything with a glow over it is something I built."}
       </p>
 
       {welcome && (

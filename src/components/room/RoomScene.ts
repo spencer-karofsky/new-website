@@ -1184,12 +1184,87 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
 
   // ---------------------------------------------------------------- input
 
+  // Walking around: drag to look, scroll / pinch / WASD / arrows to move.
+  let yaw = 0;
+  let pitch = 0;
+  let userView: View | null = null;
+  let walking = 0; // seconds since the last walk input, for snappier easing
+  const keys = new Set<string>();
+  const canWalk = () => phase === "room" && !focused;
+  const beginWalk = () => {
+    // pick up from wherever the camera is now, even mid-flight
+    if (fly) {
+      rest = { pos: cam.pos.clone(), target: cam.target.clone() };
+      fly = null;
+    }
+    if (!userView) {
+      const d = rest.target.clone().sub(rest.pos).normalize();
+      yaw = Math.atan2(d.x, d.z);
+      pitch = Math.asin(THREE.MathUtils.clamp(d.y, -1, 1));
+      userView = { pos: rest.pos.clone(), target: rest.target.clone() };
+    }
+    walking = 0;
+  };
+  const applyWalk = (move: THREE.Vector3) => {
+    const pos = userView!.pos.clone().add(move);
+    pos.x = THREE.MathUtils.clamp(pos.x, 0.45, W - 0.45);
+    pos.z = THREE.MathUtils.clamp(pos.z, 0.45, D - 0.45);
+    pitch = THREE.MathUtils.clamp(pitch, -1.25, 1.0);
+    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    userView = { pos, target: pos.clone().add(dir) };
+    rest = userView;
+  };
+  const forward = () => new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  const rightV = () => new THREE.Vector3(-Math.cos(yaw), 0, Math.sin(yaw));
+
+  const pointers = new Map<number, { x: number; y: number }>();
+  let downAt = { x: 0, y: 0 };
+  let dragged = false;
+  let pinch = 0;
+
   const onMove = (e: PointerEvent) => {
     const r = cv.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     pointer.copy(ndc);
     idle = 0;
     dirty = true;
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) dragged = true;
+    if (!canWalk() || !dragged) return;
+    if (pointers.size === 1) {
+      beginWalk();
+      yaw += (e.clientX - prev.x) * 0.0028;
+      pitch += (e.clientY - prev.y) * 0.0028;
+      applyWalk(new THREE.Vector3());
+    } else if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch) {
+        beginWalk();
+        applyWalk(forward().multiplyScalar((dist - pinch) * 0.008));
+      }
+      pinch = dist;
+    }
+  };
+  const onDown = (e: PointerEvent) => {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      downAt = { x: e.clientX, y: e.clientY };
+      dragged = false;
+    }
+    pinch = 0;
+    try {
+      cv.setPointerCapture(e.pointerId);
+    } catch {
+      /* not all pointers can be captured */
+    }
+    onMove(e);
+  };
+  const onUp = (e: PointerEvent) => {
+    pointers.delete(e.pointerId);
+    pinch = 0;
   };
   const onLeave = () => {
     ndc.set(-9, -9);
@@ -1197,17 +1272,40 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
   };
   const onClick = () => {
     idle = 0;
-    if (phase === "intro") return;
+    if (phase === "intro" || dragged) return;
     if (hovered) select(hovered);
     else if (focused) {
       opts.onSelect(null);
       home();
     }
   };
+  const onWheel = (e: WheelEvent) => {
+    if (!canWalk()) return;
+    e.preventDefault();
+    beginWalk();
+    applyWalk(forward().multiplyScalar(THREE.MathUtils.clamp(-e.deltaY, -120, 120) * 0.0016));
+  };
+  const WALK_KEYS = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright"];
+  const onKeyDown = (e: KeyboardEvent) => {
+    const t = e.target as HTMLElement | null;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    const k = e.key.toLowerCase();
+    if (!WALK_KEYS.includes(k) || !canWalk()) return;
+    if (k.startsWith("arrow")) e.preventDefault();
+    keys.add(k);
+  };
+  const onKeyUp = (e: KeyboardEvent) => keys.delete(e.key.toLowerCase());
+  const onBlur = () => keys.clear();
   cv.addEventListener("pointermove", onMove);
-  cv.addEventListener("pointerdown", onMove);
+  cv.addEventListener("pointerdown", onDown);
+  cv.addEventListener("pointerup", onUp);
+  cv.addEventListener("pointercancel", onUp);
   cv.addEventListener("pointerleave", onLeave);
   cv.addEventListener("click", onClick);
+  cv.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
 
   function select(p: Pick) {
     if (!p) return home();
@@ -1225,7 +1323,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
   function home() {
     focused = null;
     pu.uFocus.value = 0;
-    flyTo(HOME, 1.3);
+    flyTo(userView ?? HOME, 1.3);
   }
 
   // ---------------------------------------------------------------- loop
@@ -1302,8 +1400,23 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
         cam.target.lerpVectors(fly.from.target, fly.to.target, u);
         if (fly.t >= 1) fly = null;
       } else {
-        cam.pos.lerp(rest.pos, 1 - Math.exp(-dt * 3));
-        cam.target.lerp(rest.target, 1 - Math.exp(-dt * 3));
+        walking += dt;
+        const rate = walking < 0.6 ? 14 : 3;
+        cam.pos.lerp(rest.pos, 1 - Math.exp(-dt * rate));
+        cam.target.lerp(rest.target, 1 - Math.exp(-dt * rate));
+      }
+      // held keys walk and turn
+      if (keys.size && canWalk()) {
+        beginWalk();
+        const m = new THREE.Vector3();
+        if (keys.has("w") || keys.has("arrowup")) m.add(forward());
+        if (keys.has("s") || keys.has("arrowdown")) m.sub(forward());
+        if (keys.has("d")) m.add(rightV());
+        if (keys.has("a")) m.sub(rightV());
+        if (keys.has("arrowleft")) yaw += dt * 1.6;
+        if (keys.has("arrowright")) yaw -= dt * 1.6;
+        if (m.lengthSq() > 0) m.normalize().multiplyScalar(dt * 1.3);
+        applyWalk(m);
       }
       // the room always stays lit
       idle += dt;
@@ -1316,7 +1429,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     look.copy(cam.target);
     const fwd = new THREE.Vector3().subVectors(cam.target, cam.pos).normalize();
     const rgt = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
-    const k = focused ? 0.08 : 0.28;
+    const k = focused ? 0.08 : userView ? 0.04 : 0.28;
     look.addScaledVector(rgt, pointer.x * k * par).addScaledVector(camera.up, pointer.y * k * 0.6 * par);
     camera.lookAt(look);
     camera.updateMatrixWorld();
@@ -1332,7 +1445,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
         hovered = p;
         threadProg = 0;
         if (p?.kind === "project") buildThreads(p.id);
-        cv.style.cursor = p ? "pointer" : "default";
+        cv.style.cursor = p ? "pointer" : "";
       }
     }
     pu.uHover.value = hovered?.kind === "project" ? idIndex(hovered.id) : 0;
@@ -1426,7 +1539,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
       idle = 0;
       if (!p) {
         focused = null;
-        flyTo(HOME, 1.3);
+        flyTo(userView ?? HOME, 1.3);
         return;
       }
       focused = p;
@@ -1461,14 +1574,21 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
       cam.pos.copy(HALL_VIEW.pos);
       cam.target.copy(HALL_VIEW.target);
       rest = HOME;
+      userView = null;
       opts.onPhase("intro");
     },
     dispose: () => {
       cancelAnimationFrame(raf);
       cv.removeEventListener("pointermove", onMove);
-      cv.removeEventListener("pointerdown", onMove);
+      cv.removeEventListener("pointerdown", onDown);
+      cv.removeEventListener("pointerup", onUp);
+      cv.removeEventListener("pointercancel", onUp);
       cv.removeEventListener("pointerleave", onLeave);
       cv.removeEventListener("click", onClick);
+      cv.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("blur", onBlur);
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();
