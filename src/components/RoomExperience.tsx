@@ -256,7 +256,6 @@ export default function RoomExperience() {
               <li key={p.id}>
                 <button type="button" onClick={() => go({ kind: "project", id: p.id })}>
                   <span>{p.title}</span>
-                  <small>{p.status}</small>
                 </button>
               </li>
             ))}
@@ -270,7 +269,6 @@ export default function RoomExperience() {
         </button>
         {project && (
           <article key={project.id}>
-            <p className="room-status">{project.status}</p>
             <h2>{project.title}</h2>
             <p className="room-summary">{project.summary}</p>
             {Scene && (

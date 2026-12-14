@@ -7,7 +7,6 @@ export type Project = {
   id: string;
   title: string;
   label: string; // short label shown on hover in the room
-  status: string;
   summary: string;
   body: string[];
   tags: string[];
@@ -22,7 +21,6 @@ export const PROJECTS: Project[] = [
     id: "rover",
     title: "Autonomous mobile manipulator",
     label: "rover",
-    status: "Active build",
     summary: "A small rover that maps a room with lidar and picks things up with its own arm.",
     body: [
       "The fourth self-driving rover I have built: an Arduino version in a 2020 high school class, a Raspberry Pi 3 version in 2022, a demo day version in early 2026, and now this one on a Jetson Orin Nano running ROS 2.",
@@ -37,7 +35,6 @@ export const PROJECTS: Project[] = [
     id: "cube",
     title: "Machine learning from first principles",
     label: "the cube",
-    status: "Ongoing",
     summary: "Reading the papers and rebuilding the models until I can derive them by hand.",
     body: [
       "Transformers, BERT, Word2Vec, DDPM, DDIM, U-Net and CLIP, each implemented from the paper rather than a library. The cube is the matrix multiplication at the center of all of them: rows meet columns, products sum, tiles run in parallel.",
@@ -52,7 +49,6 @@ export const PROJECTS: Project[] = [
     id: "dalle",
     title: "DALL-E 2, from scratch",
     label: "dall-e 2",
-    status: "Shipped",
     summary: "A full text-to-image system, rebuilt in four months with no prior generative AI experience.",
     body: [
       "An attention-based prior, a diffusion decoder and a diffusion U-Net upsampler, trained on infrastructure I set up myself on AWS.",
@@ -70,7 +66,6 @@ export const PROJECTS: Project[] = [
     id: "monitor",
     title: "Software that ships",
     label: "the code",
-    status: "Ongoing",
     summary: "The systems behind the models: pipelines, infrastructure, APIs and the apps people touch.",
     body: [
       "A RAG system and an internal LLM assistant for a Boston non-profit, a 3D reconstruction pipeline for thermal cameras, and this site, deployed through GitHub Actions to S3 and CloudFront.",
@@ -84,7 +79,6 @@ export const PROJECTS: Project[] = [
     id: "map",
     title: "Boston, printed",
     label: "boston map",
-    status: "Printing",
     summary: "A three by two foot coffee table of Boston with live MBTA trains running through it.",
     body: [
       "Twelve printed tiles from Back Bay and the Charles across Beacon Hill to the harbor, stacked in six colors from water up to buildings. An ESP32 pulls the MBTA API and moves each train as its own LED.",
@@ -97,7 +91,6 @@ export const PROJECTS: Project[] = [
     id: "winder",
     title: "A watch winder for my grandfather",
     label: "watch winder",
-    status: "Building two",
     summary: "Racing green leather outside, tan inside, like his Aston Martin.",
     body: [
       "A single-watch winder with a drop-down glass door and a chrome bar pull. An ESP32 runs the winder on a timer so he never has to restart it. One for him, one for me.",

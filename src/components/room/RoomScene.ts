@@ -461,7 +461,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
       [bz - 0.32, 0.25],
       [bz + 0.3, -0.18],
     ]) {
-      mesh(colorRoot, rbox(0.62, 0.12, 0.6, 0.05), quilt, [0.38, 0.7, z], { rot: [rz * 0.3, 0, 0.55], density: 3200 });
+      mesh(colorRoot, rbox(0.62, 0.12, 0.6, 0.05), quilt, [0.4, 0.72, z], { rot: [rz * 0.15, 0, -0.3], density: 3200 });
     }
     // grey throw folded down the bed
     mesh(colorRoot, rbox(1.25, 0.05, 0.5, 0.02), mat("#9c9aa0", 1), [1.45, 0.62, bz + 0.33], { rot: [0, 0.06, 0], density: 2600 });
