@@ -20,11 +20,10 @@ export const PROJECTS: Project[] = [
   {
     id: "rover",
     title: "Autonomous mobile manipulator",
-    label: "rover",
-    summary: "A small rover that maps a room with lidar and picks things up with its own arm.",
+    label: "Rover",
+    summary: "A rover with a 6-DoF arm.",
     body: [
-      "The fourth self-driving rover I have built: an Arduino version in a 2020 high school class, a Raspberry Pi 3 version in 2022, a demo day version in early 2026, and now this one on a Jetson Orin Nano running ROS 2.",
-      "It runs lidar SLAM, stereo vision with IMU fusion, YOLOv8 object detection, and a touchscreen handheld where you tap an object to send the rover to it. The chassis is more than 50 custom parts designed in Onshape and printed in Tough PLA.",
+      "Jetson Orin Nano running ROS 2. Lidar SLAM, stereo camera with IMU, YOLOv8 object detection, inverse kinematics. Touchscreen controller on a Raspberry Pi 5. 3D-printed chassis with 50+ custom parts in Onshape.",
     ],
     tags: ["ROS 2", "Jetson Orin Nano", "Lidar SLAM", "Stereo vision", "Onshape"],
     scene: "robotics",
@@ -33,26 +32,25 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cube",
-    title: "Machine learning from first principles",
-    label: "the cube",
-    summary: "Reading the papers and rebuilding the models until I can derive them by hand.",
+    title: "Machine learning",
+    label: "Machine learning",
+    summary: "Models implemented from the original papers.",
     body: [
-      "Transformers, BERT, Word2Vec, DDPM, DDIM, U-Net and CLIP, each implemented from the paper rather than a library. The cube is the matrix multiplication at the center of all of them: rows meet columns, products sum, tiles run in parallel.",
-      "Currently: a grad project separating real terrain signal from driving-style shortcuts in proprioceptive terrain classification.",
+      "Transformers, BERT, Word2Vec, DDPM, DDIM, U-Net, CLIP.",
+      "Current: terrain classification from proprioceptive data, separating terrain signal from driving-style shortcuts.",
     ],
-    tags: ["PyTorch", "Transformers", "Diffusion", "Research"],
+    tags: ["PyTorch", "Transformers", "Diffusion"],
     scene: "ml",
     sketches: ["matrix"],
     related: ["dalle", "rover"],
   },
   {
     id: "dalle",
-    title: "DALL-E 2, from scratch",
-    label: "dall-e 2",
-    summary: "A full text-to-image system, rebuilt in four months with no prior generative AI experience.",
+    title: "DALL-E 2 replication",
+    label: "DALL-E 2",
+    summary: "DALL-E 2 implemented from scratch.",
     body: [
-      "An attention-based prior, a diffusion decoder and a diffusion U-Net upsampler, trained on infrastructure I set up myself on AWS.",
-      "EMA, classifier-free guidance and FP16 training, with a 10x throughput improvement along the way. The prints over the bed go from pure noise to an image, one denoising step at a time.",
+      "Attention-based prior, diffusion decoder, diffusion U-Net upsampler. Trained on AWS (EC2, S3, SageMaker). EMA, classifier-free guidance, FP16, 10x throughput improvement.",
     ],
     tags: ["Diffusion", "CLIP", "AWS", "SageMaker"],
     links: [
@@ -64,11 +62,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "monitor",
-    title: "Software that ships",
-    label: "the code",
-    summary: "The systems behind the models: pipelines, infrastructure, APIs and the apps people touch.",
+    title: "Software",
+    label: "Software",
+    summary: "RAG system, LLM assistant, 3D reconstruction pipeline.",
     body: [
-      "A RAG system and an internal LLM assistant for a Boston non-profit, a 3D reconstruction pipeline for thermal cameras, and this site, deployed through GitHub Actions to S3 and CloudFront.",
+      "RAG system and internal LLM assistant for a Boston non-profit. 3D reconstruction pipeline for thermal cameras. This site: Next.js and Three.js on S3 and CloudFront.",
     ],
     tags: ["Python", "TypeScript", "AWS", "React"],
     scene: "swe",
@@ -77,12 +75,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "map",
-    title: "Boston, printed",
-    label: "boston map",
-    summary: "A three by two foot coffee table of Boston with live MBTA trains running through it.",
-    body: [
-      "Twelve printed tiles from Back Bay and the Charles across Beacon Hill to the harbor, stacked in six colors from water up to buildings. An ESP32 pulls the MBTA API and moves each train as its own LED.",
-    ],
+    title: "3D-printed Boston map",
+    label: "Boston map",
+    summary: "A 3 by 2 foot map of Boston with live MBTA trains.",
+    body: ["12 printed tiles in six colors. An ESP32 reads the MBTA API and lights each train as an LED."],
     tags: ["OpenStreetMap", "Blender", "ESP32", "MBTA API"],
     sketches: ["map"],
     related: ["rover", "winder"],
@@ -90,7 +86,7 @@ export const PROJECTS: Project[] = [
   {
     id: "winder",
     title: "Watch winder",
-    label: "watch winder",
+    label: "Watch winder",
     summary: "A watch winder I designed and built for my grandfather.",
     body: [
       "A 3D-printed body wrapped in leather, with a glass door and an ESP32 that runs the winder on a timer.",
@@ -112,12 +108,13 @@ export const BIO = {
 };
 
 // Hidden around the room. Drafts: replace with your own.
+// Hidden around the room.
 export const FACTS: { id: string; where: string; text: string }[] = [
-  { id: "f-rovers", where: "under the bed", text: "This is my fourth self-driving rover. The first one ran on an Arduino in a high school engineering class." },
-  { id: "f-tape", where: "behind the duct tape", text: "Before I had a 3D printer, every rigid part I made was construction paper, string and duct tape." },
-  { id: "f-screws", where: "on the dresser", text: "I am designing a robot whose only job is driving tiny screws, because I hate doing it by hand." },
-  { id: "f-panda", where: "with the panda", text: "I love giant pandas. That explains the one on the beanbag." },
-  { id: "f-leather", where: "in the closet", text: "When I could not buy a deboss die for leather, I printed one." },
+  { id: "f-rovers", where: "under the bed", text: "This is my fourth self-driving rover. The first ran on an Arduino in 2020." },
+  { id: "f-tape", where: "behind the duct tape", text: "Before I had a 3D printer, I made parts from construction paper, string and duct tape." },
+  { id: "f-screws", where: "on the dresser", text: "I'm designing a robot that drives small screws." },
+  { id: "f-panda", where: "with the panda", text: "I love giant pandas." },
+  { id: "f-leather", where: "in the closet", text: "I 3D printed a deboss die for leatherwork." },
 ];
 
 export const NAME = "Spencer Karofsky";
@@ -125,7 +122,7 @@ export const CONTACT = [
   { label: "Email", href: "mailto:spencerkarofsky@gmail.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/spencer-karofsky" },
 ];
-export const TAGLINE = "Robotics, machine learning and software, built from scratch";
+export const TAGLINE = "Robotics, machine learning and software";
 
 // The guided tour, in order. Captions for projects come from PROJECTS.
 export const TOUR: { kind: "project" | "story" | "fact"; id: string }[] = [

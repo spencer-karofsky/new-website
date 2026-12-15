@@ -192,7 +192,7 @@ export default function RoomExperience() {
       <p className={`room-hint ${ready && !pick && tour === null && !welcome ? "is-on" : ""}`}>
         {LIDAR_MODE
           ? "Everything that glows is something I built. Drag the line to see the room in color."
-          : "Drag to look around. Scroll or use WASD to walk. Everything with a glow over it is something I built."}
+          : "Drag to look around. Scroll or use WASD to move. Click anything with a glow above it."}
       </p>
 
       {welcome && (
@@ -290,7 +290,7 @@ export default function RoomExperience() {
             ))}
             {project.related.length > 0 && (
               <div className="room-related">
-                <p>Branched into</p>
+                <p>Related</p>
                 {project.related.map((r) => {
                   const rp = PROJECTS.find((x) => x.id === r);
                   return rp ? (
@@ -311,17 +311,17 @@ export default function RoomExperience() {
                 {t}
               </p>
             ))}
-            <p className="room-aside">There are a few more things hidden around the room. Look for the small sparks.</p>
+            <p className="room-aside">Click the small sparks around the room for fun facts.</p>
           </article>
         )}
       </aside>
 
       {fact && (
         <div className="room-fact" role="status">
-          <p className="room-status">Found {fact.where}</p>
+          <p className="room-status">Fun fact</p>
           <p>{fact.text}</p>
           <button type="button" onClick={() => setPick(null)}>
-            Keep looking
+            Close
           </button>
         </div>
       )}
@@ -333,7 +333,7 @@ function TourCard({ step, onBack, onNext, onOpen, onEnd }: { step: number; onBac
   const stop = TOUR[step];
   const p = stop.kind === "project" ? PROJECTS.find((x) => x.id === stop.id) : undefined;
   const f = stop.kind === "fact" ? FACTS.find((x) => x.id === stop.id) : undefined;
-  const title = p ? p.title : stop.kind === "story" ? BIO.title : "One more thing";
+  const title = p ? p.title : stop.kind === "story" ? BIO.title : "Fun fact";
   const text = p ? p.summary : stop.kind === "story" ? TOUR_STORY : (f?.text ?? "");
   const last = step === TOUR.length - 1;
   return (
