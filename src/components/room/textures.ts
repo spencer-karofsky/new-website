@@ -567,7 +567,7 @@ export const sketch = (kind: SketchKind, paper: string, seed: number) =>
       }
       note(c, "Charles", 60, 70);
       note(c, "Back Bay", 330, 350);
-      note(c, "train LEDs →", 300, 60);
+      note(c, "Beacon Hill", 300, 60);
     } else if (kind === "gear") {
       const cx = 160;
       const cy = 190;
