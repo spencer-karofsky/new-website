@@ -485,8 +485,6 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     // body, with the black band over the shoulders
     mesh(panda, sph(0.2, 28), WHT, [0, 0.66, 0], { scale: [1, 1.08, 0.92] });
     mesh(panda, sph(0.2, 28), BLK, [0, 0.77, -0.035], { scale: [1.04, 0.42, 0.9] });
-    // front legs resting on the belly
-    for (const s of [-1, 1]) mesh(panda, cap(0.058, 0.17), BLK, [s * 0.13, 0.66, 0.1], { rot: [0.55, 0, s * 0.35] });
     // back legs stretched forward, sitting
     for (const s of [-1, 1]) {
       mesh(panda, cap(0.072, 0.14), BLK, [s * 0.11, 0.52, 0.15], { rot: [1.35, s * -0.25, 0] });
