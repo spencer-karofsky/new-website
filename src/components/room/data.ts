@@ -129,7 +129,6 @@ export const TAGLINE = "Robotics, machine learning and software, built from scra
 
 // The guided tour, in order. Captions for projects come from PROJECTS.
 export const TOUR: { kind: "project" | "story" | "fact"; id: string }[] = [
-  { kind: "story", id: "story" },
   { kind: "project", id: "rover" },
   { kind: "project", id: "cube" },
   { kind: "project", id: "dalle" },
