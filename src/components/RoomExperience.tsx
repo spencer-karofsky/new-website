@@ -110,7 +110,7 @@ export default function RoomExperience() {
     });
     sceneRef.current = handle;
     const lk = new URLSearchParams(window.location.search).get("look");
-    if (lk) setTimeout(() => handle.look({ kind: lk === "story" ? "story" : "project", id: lk }), 100);
+    if (lk) setTimeout(() => handle.look({ kind: lk === "story" ? "story" : lk.startsWith("f-") ? "fact" : "project", id: lk }), 100);
     return () => handle.dispose();
   }, []);
 
@@ -197,7 +197,6 @@ export default function RoomExperience() {
 
       {welcome && (
         <section className="room-welcome" aria-label="About me">
-          <h2>{BIO.title}</h2>
           {BIO.paragraphs.map((t) => (
             <p key={t}>{t}</p>
           ))}
@@ -306,8 +305,7 @@ export default function RoomExperience() {
         )}
         {pick?.kind === "story" && (
           <article>
-            <p className="room-status">About me</p>
-            <h2>{BIO.title}</h2>
+            <h2>About me</h2>
             {BIO.paragraphs.map((t) => (
               <p key={t} className="room-bio">
                 {t}

@@ -463,8 +463,8 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     ]) {
       mesh(colorRoot, rbox(0.62, 0.12, 0.6, 0.05), quilt, [0.4, 0.72, z], { rot: [rz * 0.15, 0, -0.3], density: 3200 });
     }
-    // grey throw folded down the bed
-    mesh(colorRoot, rbox(1.25, 0.05, 0.5, 0.02), mat("#9c9aa0", 1), [1.45, 0.62, bz + 0.33], { rot: [0, 0.06, 0], density: 2600 });
+    // grey throw folded across the foot of the bed
+    mesh(colorRoot, rbox(0.5, 0.05, bw + 0.06, 0.02), mat("#9c9aa0", 1), [BED_LEN - 0.32, 0.62, bz], { density: 2600 });
   }
 
   // nightstand beside the headboard
@@ -474,17 +474,37 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
   {
     mesh(colorRoot, box(0.42, 0.32, 0.72), WOOD, [0.22, 0.16, 3.05]);
     mesh(colorRoot, sph(0.36, 28), mat("#b0202e", 0.9), [0.42, 0.3, 2.45], { scale: [1, 0.8, 1] });
-    const BLK = mat("#151417", 0.95);
-    const WHT = mat("#ecebe6", 1);
-    mesh(colorRoot, sph(0.2, 24), WHT, [0.4, 0.68, 2.45], { scale: [0.9, 1.1, 1] });
-    mesh(colorRoot, sph(0.15, 24), WHT, [0.48, 0.98, 2.43]);
+    // a giant panda sitting on the beanbag, facing into the room
+    const BLK = mat("#18171b", 0.95);
+    const WHT = mat("#eeede8", 1);
+    const panda = new THREE.Group();
+    panda.position.set(0.42, 0, 2.45);
+    panda.rotation.y = 0.7;
+    colorRoot.add(panda);
+    const cap = (r: number, len: number) => new THREE.CapsuleGeometry(r, len, 6, 14);
+    // body, with the black band over the shoulders
+    mesh(panda, sph(0.2, 28), WHT, [0, 0.66, 0], { scale: [1, 1.08, 0.92] });
+    mesh(panda, sph(0.2, 28), BLK, [0, 0.77, -0.035], { scale: [1.04, 0.42, 0.9] });
+    // front legs resting on the belly
+    for (const s of [-1, 1]) mesh(panda, cap(0.058, 0.17), BLK, [s * 0.13, 0.66, 0.1], { rot: [0.55, 0, s * 0.35] });
+    // back legs stretched forward, sitting
     for (const s of [-1, 1]) {
-      mesh(colorRoot, sph(0.055, 12), BLK, [0.42, 1.1, 2.43 + s * 0.11]);
-      mesh(colorRoot, sph(0.035, 10), BLK, [0.6, 1.0, 2.43 + s * 0.06], { scale: [0.6, 1.2, 1] });
-      mesh(colorRoot, cyl(0.07, 0.06, 0.4, 12), BLK, [0.55, 0.62, 2.45 + s * 0.22], { rot: [s * 0.6, 0, 0.9] });
-      mesh(colorRoot, cyl(0.08, 0.07, 0.36, 12), BLK, [0.66, 0.38, 2.45 + s * 0.14], { rot: [0, 0, 1.4] });
+      mesh(panda, cap(0.072, 0.14), BLK, [s * 0.11, 0.52, 0.15], { rot: [1.35, s * -0.25, 0] });
+      mesh(panda, sph(0.05, 14), mat("#3a3238", 0.95), [s * 0.125, 0.5, 0.27], { scale: [1, 1, 0.5] });
     }
-    mesh(colorRoot, sph(0.03, 10), BLK, [0.63, 0.97, 2.43]);
+    // head
+    mesh(panda, sph(0.15, 28), WHT, [0, 0.95, 0.02], { scale: [1.05, 0.93, 0.95] });
+    for (const s of [-1, 1]) {
+      mesh(panda, sph(0.048, 16), BLK, [s * 0.105, 1.065, -0.01], { scale: [1, 1, 0.6] });
+      // teardrop eye patches, eyes with a glint
+      mesh(panda, sph(0.048, 16), BLK, [s * 0.058, 0.962, 0.142], { scale: [0.75, 1.15, 0.45], rot: [0, 0, s * 0.55] });
+      mesh(panda, sph(0.012, 10), mat("#2a2a30", 0.2), [s * 0.056, 0.968, 0.163]);
+      mesh(panda, sph(0.0045, 8), mat("#ffffff", 0.3), [s * 0.052, 0.973, 0.173]);
+    }
+    // muzzle and nose
+    mesh(panda, sph(0.058, 18), WHT, [0, 0.9, 0.12], { scale: [1.1, 0.78, 0.85] });
+    mesh(panda, sph(0.02, 12), BLK, [0, 0.915, 0.172], { scale: [1.35, 0.8, 0.8] });
+    mesh(panda, box(0.004, 0.022, 0.004), BLK, [0, 0.89, 0.17]);
   }
 
   // dresser on the right wall
@@ -815,7 +835,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     "f-rovers": [1.4, 0.1, 1.3],
     "f-tape": [2.12, 0.07, 0.86],
     "f-screws": [DRESSER_X - 0.03, 0.53, 1.1],
-    "f-panda": [0.52, 1.16, 2.43],
+    "f-panda": [0.42, 1.16, 2.45],
     "f-leather": [W - 1.55, 1.2, D - 0.04],
   };
 

@@ -102,11 +102,12 @@ export const PROJECTS: Project[] = [
 ];
 
 export const BIO = {
-  title: "The nightlight",
+  title: "Where it started",
   paragraphs: [
     "My engineering career started long before I could code, or had even heard of machine learning. It started on my childhood bedroom floor, long after bedtime, by the glow of a nightlight dim enough that my parents would think I was asleep. That's where I sketched inventions and wrote user manuals for machines that didn't exist yet, certain that I'd one day build them.",
     "Building them was the hard part. I never had the right materials, just my art supplies and whatever scraps I could sneak out of my dad's woodworking shop. When an invention needed a rigid 3D part, I made it from construction paper, string, and a lot of duct tape. If a part didn't exist, I made one. If I didn't know how something worked, I took it apart until I did.",
     "What started as my biggest obstacle became the way I solve problems. The construction paper became a 3D printer, and the duct tape became code, but the instinct never changed: when the right tool, dataset, or part doesn't exist, I build it. That's why I replicated DALL-E 2 from scratch instead of calling an API. Those late nights taught me that constraints aren't a reason to stop. They're usually where the most interesting solutions come from.",
+    "Today I'm finishing my master's in AI with a concentration in robotics at Northeastern, still building the machines I used to sketch on this floor.",
   ],
 };
 
