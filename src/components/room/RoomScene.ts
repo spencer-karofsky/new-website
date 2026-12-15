@@ -484,11 +484,24 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     const cap = (r: number, len: number) => new THREE.CapsuleGeometry(r, len, 6, 14);
     // body, with the black band over the shoulders
     mesh(panda, sph(0.2, 28), WHT, [0, 0.66, 0], { scale: [1, 1.08, 0.92] });
-    mesh(panda, sph(0.2, 28), BLK, [0, 0.77, -0.035], { scale: [1.04, 0.42, 0.9] });
+    mesh(panda, sph(0.2, 28), BLK, [0, 0.77, -0.035], { scale: [0.97, 0.4, 0.88] });
+    // a limb is one capsule from joint to paw, so it always connects
+    const limb = (from: [number, number, number], to: [number, number, number], r: number) => {
+      const a = new THREE.Vector3(...from);
+      const b = new THREE.Vector3(...to);
+      const d = b.clone().sub(a);
+      const m = mesh(panda, cap(r, d.length()), BLK, [(a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2]);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    };
+    // arms from the shoulders down to paws resting on the belly
+    for (const s of [-1, 1]) {
+      limb([s * 0.155, 0.79, 0.0], [s * 0.085, 0.6, 0.15], 0.058);
+      mesh(panda, sph(0.064, 16), BLK, [s * 0.08, 0.59, 0.16]);
+    }
     // back legs stretched forward, sitting
     for (const s of [-1, 1]) {
-      mesh(panda, cap(0.072, 0.14), BLK, [s * 0.11, 0.52, 0.15], { rot: [1.35, s * -0.25, 0] });
-      mesh(panda, sph(0.05, 14), mat("#3a3238", 0.95), [s * 0.125, 0.5, 0.27], { scale: [1, 1, 0.5] });
+      limb([s * 0.1, 0.52, 0.02], [s * 0.13, 0.5, 0.25], 0.075);
+      mesh(panda, sph(0.052, 14), mat("#3a3238", 0.95), [s * 0.13, 0.5, 0.318], { scale: [1, 1, 0.45] });
     }
     // head
     mesh(panda, sph(0.15, 28), WHT, [0, 0.95, 0.02], { scale: [1.05, 0.93, 0.95] });
