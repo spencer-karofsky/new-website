@@ -269,7 +269,7 @@ export default function RoomExperience() {
         {project && (
           <article key={project.id}>
             <h2>{project.title}</h2>
-            <p className="room-summary">{project.summary}</p>
+            {project.summary && <p className="room-summary">{project.summary}</p>}
             {Scene && (
               <div className="room-scene">
                 <Scene />
@@ -278,11 +278,11 @@ export default function RoomExperience() {
             {project.body.map((t) => (
               <p key={t}>{t}</p>
             ))}
-            <ul className="room-tags">
+            {project.tags.length > 0 && <ul className="room-tags">
               {project.tags.map((t) => (
                 <li key={t}>{t}</li>
               ))}
-            </ul>
+            </ul>}
             {project.links?.map((l) => (
               <a key={l.href} className="room-link" href={l.href} target="_blank" rel="noreferrer">
                 {l.label} ↗

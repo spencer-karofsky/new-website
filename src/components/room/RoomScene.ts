@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 import * as T from "./textures";
 import { PROJECTS, FACTS } from "./data";
+import { NU_LOGO } from "./logo";
 
 // Room, in meters. x runs from the bed wall to the dresser wall, z from the window
 // wall to the door wall, y is up.
@@ -398,8 +399,6 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
   }
   // light switch and a framed letter between the closet and the door
   mesh(front, box(0.07, 0.12, 0.01), TRIM, [2.48, 1.22, 0.005]);
-  mesh(front, box(0.2, 0.26, 0.015), mat("#1c1c22", 0.6), [2.6, 1.6, 0.008]);
-  mesh(front, box(0.17, 0.23, 0.004), mat("#ecebe6", 0.9), [2.6, 1.6, 0.017]);
 
   // ---------------------------------------------------------------- hallway
   {
@@ -778,6 +777,24 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
     }
   }
 
+  // the framed resume between the closet and the door
+  {
+    const g = proj("resume", [W - 2.575, 1.56, D - 0.012], Math.PI);
+    P("resume", g, box(0.34, 0.44, 0.02), mat("#1a191e", 0.5), [0, 0, 0]);
+    const sheet = document.createElement("canvas");
+    sheet.width = 600;
+    sheet.height = 800;
+    T.drawResume(sheet, null);
+    const pm = texMat(sheet, { roughness: 0.8 });
+    P("resume", g, new THREE.PlaneGeometry(0.3, 0.4), pm, [0, 0, 0.0105]);
+    const logo = new Image();
+    logo.onload = () => {
+      T.drawResume(sheet, logo);
+      for (const m of projMats.get("resume") ?? []) if (m.map) m.map.needsUpdate = true;
+    };
+    logo.src = NU_LOGO;
+  }
+
   // ---------------------------------------------------------------- the floor: sketches and scraps
 
   type SketchSpot = { kind: T.SketchKind; pos: THREE.Vector3 };
@@ -1153,6 +1170,11 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
   const viewFor = (id: string, centered = false): View => {
     let c = centers.get(id)!;
     const r = radii.get(id) ?? 0.2;
+    if (id === "resume") {
+      const pos = new THREE.Vector3(c.x, 1.5, D - 0.95);
+      const side = new THREE.Vector3().subVectors(c, pos).cross(new THREE.Vector3(0, 1, 0)).normalize();
+      return { pos, target: c.clone().addScaledVector(side, wide() && !centered ? 0.32 : 0) };
+    }
     if (id === "dalle") {
       // straight on to the prints over the bed
       c = c.clone();

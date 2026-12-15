@@ -609,3 +609,31 @@ function grain(c: Ctx, w: number, h: number, amt: number, seed: number) {
   }
   c.putImageData(d, 0, 0);
 }
+
+// The framed resume on the wall by the door.
+export const RESUME_LINES: [string, string][] = [
+  ["Northeastern", "M.S. in AI and Robotics, 2027"],
+  ["Northeastern", "B.S. in Computer Science and AI, 2026"],
+];
+export function drawResume(c: HTMLCanvasElement, logo: HTMLImageElement | null) {
+  const x = c.getContext("2d")!;
+  const w = c.width;
+  const h = c.height;
+  x.fillStyle = "#ffffff";
+  x.fillRect(0, 0, w, h);
+  if (logo && logo.width) {
+    const lw = w * 0.62;
+    const lh = (lw * logo.height) / logo.width;
+    x.drawImage(logo, (w - lw) / 2, h * 0.08, lw, lh);
+  }
+  x.textAlign = "center";
+  x.fillStyle = "#1d1b20";
+  let y = h * 0.6;
+  for (const [a, b] of RESUME_LINES) {
+    x.font = 'bold 34px Georgia, "Times New Roman", serif';
+    x.fillText(a, w / 2, y);
+    x.font = '30px Georgia, "Times New Roman", serif';
+    x.fillText(b, w / 2, y + 42);
+    y += 130;
+  }
+}

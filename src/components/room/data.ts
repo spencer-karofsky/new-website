@@ -18,6 +18,16 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "resume",
+    title: "Resume",
+    label: "Resume",
+    summary: "",
+    body: ["Northeastern M.S. in AI and Robotics, 2027", "Northeastern B.S. in Computer Science and AI, 2026"],
+    tags: [],
+    sketches: [],
+    related: [],
+  },
+  {
     id: "rover",
     title: "Autonomous mobile manipulator",
     label: "Rover",
