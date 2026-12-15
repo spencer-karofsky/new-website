@@ -1521,7 +1521,7 @@ export function createRoomScene(cv: HTMLCanvasElement, opts: RoomOptions): RoomH
         at = NIGHTLIGHT.clone().add(new THREE.Vector3(0, 0.12, 0));
       } else {
         const f = FACTS.find((x) => x.id === hovered!.id);
-        text = f ? `something ${f.where}` : "";
+        text = f ? "Fun Fact About Me" : "";
         at = new THREE.Vector3(...(FACT_SPOTS[hovered.id] ?? [0, 0, 0])).add(new THREE.Vector3(0, 0.08, 0));
       }
       proj2.copy(at).project(camera);
